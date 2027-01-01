@@ -3,6 +3,7 @@
     --paper: #fdfdfb;
     --ink: var(--green);
     --bg: var(--paper);
+    --grey: #707070;
     --gap: 88px;
 }
 
@@ -54,7 +55,8 @@ p.links {
 }
 
 /* --hl is the shuffle's palette highlight; by default it's a faint tint of the ink. */
-p.links a {
+p.links a,
+.page-head a {
     background-color: var(--hl, color-mix(in srgb, var(--ink) 12%, transparent));
     padding: 1px 4px;
 }
@@ -81,6 +83,19 @@ p.email {
         font-size: min(20px, calc((100vw - 48px) / 21));
         white-space: nowrap;
     }
+}
+
+/* Readings header: the title on the left and the way home on the right, as wide as the row of covers. */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.page-head a {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
 }
 
 /* Readings: covers share one height, and each caption wraps to the width of its cover. */
@@ -113,6 +128,7 @@ p.email {
 }
 
 .book .author {
+    color: var(--grey);
     font-size: 14px;
 }
 
