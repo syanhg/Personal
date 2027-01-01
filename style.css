@@ -69,13 +69,51 @@ p.email {
     margin-top: var(--gap);
 }
 
-/* On phones the default layout shrinks the bio so each sentence stays on one line;
-   the longer one is about 20em wide in Times, so 21 leaves a little slack. */
+/* On phones the default layout shrinks the links and the bio so each stays on one line;
+   the links are about 26.5em wide and the longer sentence about 20em, so 27 and 21 leave a little slack. */
 @media (max-width: 639px) {
+    .bio:not(.shuffled) .links {
+        font-size: min(13px, calc((100vw - 48px) / 27));
+        white-space: nowrap;
+    }
+
     .bio:not(.shuffled) .about p {
         font-size: min(20px, calc((100vw - 48px) / 21));
         white-space: nowrap;
     }
+}
+
+/* Readings: covers share one height, and each caption wraps to the width of its cover. */
+.books {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px clamp(28px, 6vw, 56px);
+}
+
+.book {
+    width: min-content;
+}
+
+.book img {
+    display: block;
+    width: auto;
+    height: min(300px, 55vw);
+}
+
+.book figcaption {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+.book cite {
+    display: block;
+    font-style: normal;
+}
+
+.book .author {
+    font-size: 14px;
 }
 
 a {
