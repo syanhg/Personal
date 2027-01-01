@@ -72,10 +72,10 @@ p.email {
 }
 
 /* On phones the default layout shrinks the links and the bio so each stays on one line;
-   the links are about 26.5em wide and the longer sentence about 20em, so 27 and 21 leave a little slack. */
+   the links are about 24.5em wide and the longer sentence about 20em, so 25 and 21 leave a little slack. */
 @media (max-width: 639px) {
     .bio:not(.shuffled) .links {
-        font-size: min(13px, calc((100vw - 48px) / 27));
+        font-size: min(13px, calc((100vw - 48px) / 25));
         white-space: nowrap;
     }
 
